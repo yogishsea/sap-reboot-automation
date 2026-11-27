@@ -5,10 +5,12 @@
 set -uo pipefail
 target="${1:-.}"
 found=0
+ALLOW="$(dirname "$0")/../.scan-allow"   # sanitised placeholder values that are OK to publish
 check() {  # $1 = label, $2 = extended regex
   local hits
-  hits=$(grep -rInE --exclude-dir=.git --exclude="$(basename "$0")" "$2" "$target" \
-          | grep -vE 'example\.(com|org|net)|<[A-Za-z_]+>' || true)   # placeholders are fine
+  hits=$(grep -rInE --exclude-dir=.git --exclude="$(basename "$0")" --exclude=.scan-allow "$2" "$target" \
+          | grep -vE 'example\.(com|org|net)|<[A-Za-z_]+>' \
+          | { if [[ -s "$ALLOW" ]]; then grep -vEf <(grep -vE '^\s*(#|$)' "$ALLOW"); else cat; fi; } || true)   # placeholders are fine
   if [[ -n "$hits" ]]; then
     echo "=== $1 ==="; echo "$hits"; echo; found=1
   fi

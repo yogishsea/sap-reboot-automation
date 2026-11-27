@@ -1,0 +1,14 @@
+# Install on each App server: /etc/systemd/system/sap-app-startup.service
+[Unit]
+Description=SAP Application Startup After HANA
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/local/bin/sap_app_db_startup.sh
+RemainAfterExit=yes
+TimeoutStartSec=7200
+
+[Install]
+WantedBy=multi-user.target

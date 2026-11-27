@@ -1,0 +1,4 @@
+# Extended regexes for sanitised placeholder values that tools/scan-sensitive.sh should not flag
+\b[sh]0[1-9]adm\b
+\bd01adm\b
+\boras0[67]\b

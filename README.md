@@ -35,13 +35,16 @@ Reboot of an App/DB pair
 
 | Path | Contents |
 |---|---|
-| `bin/` | The common stop/start script |
-| `conf/examples/` | Example per-instance config files (placeholders only) |
-| `systemd/` | Unit files for stop-before-shutdown / start-after-boot |
-| `puppet/` | Example Puppet manifest to install the script, units and config |
-| `docs/` | Runbook, rollback and troubleshooting notes |
-| `tools/scan-sensitive.sh` | Pre-commit scan for IPs, hostnames, SIDs and secrets |
+| `bin/sap_shutdown.sh` | Detects system and role from `master.conf`; App: stops app instance then ASCS, cleans IPC, writes `<SID>_APP_DOWN`; DB: requires `<SID>_APP_DOWN`, stops HANA, writes `<SID>_DB_DOWN`; standalone systems stopped in their own order; then reboots the host |
+| `bin/sap_startup.sh` | DB: starts HANA, writes `<SID>_DB_UP`; App: requires `<SID>_DB_UP`, gets Kerberos ticket, cleans IPC, starts ASCS then app instance; standalone systems started in their own order |
+| `conf/examples/master.conf` | One config for the whole landscape: hosts, SIDs, users, instance numbers per system (placeholder values) |
+| `systemd/sap-db-startup.service`, `systemd/sap-app-startup.service` | Run the startup script after boot on DB and App servers |
+| `puppet/` | Example Puppet manifest to install the script, units and config (planned) |
+| `docs/` | Runbook, rollback and troubleshooting notes (planned) |
+| `tools/scan-sensitive.sh` | Pre-commit scan for IPs, hostnames, SIDs and secrets (`.scan-allow` lists the sanitised placeholders) |
 
+All host names, SIDs, OS users, Kerberos principals, domains and paths in this repository are
+placeholders (`s01-app-host`, `S01`, `s01adm`, `EXAMPLE.COM`, `/shared/sap_patching`).
 Real configs go in `conf/*.conf` and are **ignored by git** (see `.gitignore`).
 
 ## Sanitising checklist

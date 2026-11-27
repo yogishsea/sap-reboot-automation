@@ -1,0 +1,14 @@
+# Install on each DB server: /etc/systemd/system/sap-db-startup.service
+[Unit]
+Description=SAP HANA Startup After Reboot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sap_app_db_startup.sh
+RemainAfterExit=yes
+TimeoutStartSec=7200
+
+[Install]
+WantedBy=multi-user.target
