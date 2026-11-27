@@ -1,0 +1,9 @@
+# Never commit real environment configs, logs or secrets
+conf/*.conf
+!conf/examples/
+*.log
+*.pid
+*.marker
+.env
+*.key
+*.pem
