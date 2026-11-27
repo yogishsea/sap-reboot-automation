@@ -61,3 +61,9 @@ Before every commit:
 ## Related
 
 Write-up: [Making SAP patch reboots boring](https://www.sol2lin.com/case-studies/sap-ordered-restart-automation/)
+
+## Licence and ownership
+
+No open-source licence has been granted yet, so all rights are reserved by default.
+These scripts were originally written as part of client work; a licence (e.g. MIT) will be
+added only after confirming the author has the right to publish a generic version.
